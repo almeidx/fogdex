@@ -1,9 +1,17 @@
 import { parseAsArrayOf, parseAsBoolean, parseAsFloat, parseAsStringLiteral } from "nuqs";
-import { characterFilters, characterSorts, characterUrlKeys, matchesCharacter } from "../characters/filters.ts";
+import {
+	characterFilters,
+	characterSearch,
+	characterSorts,
+	characterUrlKeys,
+	matchesCharacter,
+} from "../characters/filters.ts";
 import { defineList, type FilteredListOf } from "../ui/filteredList.ts";
-import { inRange, matchesSelection } from "../ui/match.ts";
+import { inRange, matchesSelection, type SearchFields } from "../ui/match.ts";
 import { ATTACK_CATEGORIES, HEIGHTS } from "./killer.ts";
 import type { Killer } from "./schema.ts";
+
+const killerSearch: SearchFields<Killer> = { keys: [...characterSearch.keys, "powerName", "weapon"] };
 
 export const killerList = defineList({
 	filters: {
@@ -17,12 +25,13 @@ export const killerList = defineList({
 		trMin: parseAsFloat,
 	},
 	matches: (killer: Killer, filters) =>
-		matchesCharacter(killer, filters, [killer.powerName, killer.weapon]) &&
+		matchesCharacter(killer, filters) &&
 		inRange(killer.speed, filters.speedMin, filters.speedMax) &&
 		inRange(killer.terrorRadius, filters.trMin, filters.trMax) &&
 		matchesSelection(filters.heights, killer.height) &&
 		matchesSelection(filters.attackCategories, killer.attackCategory) &&
 		(!filters.hasLullaby || killer.lullabyRadius !== null),
+	search: killerSearch,
 	sorts: {
 		name: characterSorts.name,
 		speed: { compare: (a, b) => a.speed - b.speed, label: "Speed" },

@@ -18,7 +18,7 @@ function PerksView({ ownerPortraits, perks, statusEffects }: PerksProps) {
 
 	return (
 		<>
-			<PerkFilterBar list={list} />
+			<PerkFilterBar list={list} ownerPortraits={ownerPortraits} />
 			<Results>
 				<PerkGrid list={list} ownerPortraits={ownerPortraits} statusEffects={statusEffects} />
 			</Results>
