@@ -1,5 +1,6 @@
 import {
 	createSerializer,
+	parseAsString,
 	parseAsStringLiteral,
 	useQueryStates,
 	type Nullable,
@@ -8,18 +9,25 @@ import {
 	type UseQueryStatesKeysMap,
 	type Values,
 } from "nuqs";
+import { searchItems, type SearchFields } from "./match.ts";
 import { SORT_DIRECTIONS, sortItems, type SortState, type Sorts } from "./sort.ts";
 import { useHydrated } from "./useHydrated.ts";
+
+/** Every list has a free-text search filter under this key. */
+export const searchFilter = { search: parseAsString.withDefault("") };
+export const searchUrlKeys = { search: "q" } as const;
 
 const SORT_URL_KEYS = { column: "sort", direction: "order" } as const;
 const DEFAULT_DIRECTION = "asc";
 
 /** Parsers accepted by both `useQueryStates` and `createSerializer`. */
-type Parsers = ParserMap & UseQueryStatesKeysMap;
+type Parsers = ParserMap & UseQueryStatesKeysMap & typeof searchFilter;
 
 interface ListSpec<T, P extends Parsers, C extends string> {
 	filters: P;
+	/** Whether the item passes every filter other than the search. */
 	matches: (item: T, filters: Values<P>) => boolean;
+	search: SearchFields<T>;
 	sorts: Sorts<T, C>;
 	urlKeys: UrlKeys<P>;
 }
@@ -55,7 +63,8 @@ interface FilteredList<T, P extends Parsers, C extends string> {
 	clear: () => void;
 	filters: Values<P>;
 	items: T[];
-	results: T[];
+	/** Sorted by `sort`; while searching, best matches come first and `sort` orders equally good ones. */
+	results: readonly T[];
 	/** A null value resets that filter to its default. */
 	setFilters: (patch: Partial<Nullable<Values<P>>>) => void;
 	setSort: (sort: SortState<C>) => void;
@@ -82,10 +91,14 @@ export function useFilteredList<T, P extends Parsers, C extends string>(
 		},
 		filters,
 		items,
-		results: sortItems(
-			items.filter((item) => list.matches(item, filters)),
-			list.sorts,
-			sort,
+		results: searchItems(
+			sortItems(
+				items.filter((item) => list.matches(item, filters)),
+				list.sorts,
+				sort,
+			),
+			(filters as Values<typeof searchFilter>).search,
+			list.search,
 		),
 		setFilters: (patch) => void setUrlFilters(patch),
 		setSort: (next) => void setUrlSort(next),

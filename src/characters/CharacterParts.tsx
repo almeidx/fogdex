@@ -50,13 +50,12 @@ export function GenderFilter({ list }: { list: CharacterList }) {
 	);
 }
 
-export function OriginFilter({ list, searchable }: { list: CharacterList; searchable?: boolean }) {
+export function OriginFilter({ list }: { list: CharacterList }) {
 	return (
 		<MultiSelect
 			label="Origin"
 			onChange={(origins) => list.setFilters({ origins })}
 			options={[...new Set(list.items.map((c) => c.origin))].sort()}
-			searchable={searchable}
 			selected={list.filters.origins}
 		/>
 	);

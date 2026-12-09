@@ -1,6 +1,6 @@
 import { parseAsArrayOf, parseAsString } from "nuqs";
-import { defineList, type FilteredListOf } from "../ui/filteredList.ts";
-import { matchesSearch, matchesSelection } from "../ui/match.ts";
+import { defineList, searchFilter, searchUrlKeys, type FilteredListOf } from "../ui/filteredList.ts";
+import { matchesSelection, type SearchFields } from "../ui/match.ts";
 import type { Perk } from "./schema.ts";
 
 const UNIVERSAL_OWNER = "__universal__";
@@ -21,18 +21,23 @@ export function perkOwnerOptions(perks: Perk[]): Map<string, string> {
 	return new Map([...[...owners].sort((a, b) => a[1].localeCompare(b[1])), [UNIVERSAL_OWNER, "Universal"]]);
 }
 
+const perkSearch: SearchFields<Perk> = {
+	keys: ["name", "aliases", "ownerName", "tags", "chapter"],
+	prose: ["description"],
+};
+
 export const perkList = defineList({
 	filters: {
+		...searchFilter,
 		chapters: parseAsArrayOf(parseAsString).withDefault([]),
 		owners: parseAsArrayOf(parseAsString).withDefault([]),
-		search: parseAsString.withDefault(""),
 		tags: parseAsArrayOf(parseAsString).withDefault([]),
 	},
 	matches: (perk: Perk, filters) =>
-		matchesSearch(filters.search, [perk.name, ...perk.aliases, perk.description]) &&
 		(filters.tags.length === 0 || filters.tags.some((tag) => perk.tags.includes(tag))) &&
 		matchesSelection(filters.owners, perkOwnerKey(perk)) &&
 		matchesSelection<string | null>(filters.chapters, perk.chapter),
+	search: perkSearch,
 	sorts: {
 		name: { compare: (a, b) => a.name.localeCompare(b.name), label: "Name" },
 		owner: {
@@ -40,7 +45,7 @@ export const perkList = defineList({
 			label: "Owner",
 		},
 	},
-	urlKeys: { chapters: "chapter", owners: "owner", search: "q", tags: "tag" },
+	urlKeys: { ...searchUrlKeys, chapters: "chapter", owners: "owner", tags: "tag" },
 });
 
 export type PerkFilteredList = FilteredListOf<typeof perkList>;

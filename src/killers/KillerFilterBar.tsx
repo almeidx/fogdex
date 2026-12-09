@@ -133,7 +133,7 @@ export function KillerFilterBar({ list }: { list: KillerFilteredList }) {
 				selected={filters.attackCategories}
 			/>
 			<Divider />
-			<OriginFilter list={list} searchable />
+			<OriginFilter list={list} />
 			<LicensedToggle list={list} noun="killers" />
 		</FilterBar>
 	);
