@@ -131,9 +131,8 @@ export function MultiSelect<T extends string>({
 										onChange={() => toggle(option)}
 										type="checkbox"
 									/>
-									<span className={selected.includes(option) ? "text-text" : "text-text-muted"}>
-										{labelFn ? labelFn(option) : option}
-									</span>
+									{icon && <span className="flex size-5 shrink-0 items-center justify-center">{icon(option)}</span>}
+									<span className={selected.includes(option) ? "text-text" : "text-text-muted"}>{labelFn(option)}</span>
 								</label>
 							))
 						)}
