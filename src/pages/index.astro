@@ -1,53 +1,226 @@
 ---
 import { loadDataFile } from "../data/load.ts";
+import { killerList } from "../killers/filters.ts";
 import { SURVIVOR_RUN_SPEED } from "../killers/killer.ts";
-import { KillersIsland } from "../killers/KillersIsland.tsx";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { itemListJsonLd } from "../layouts/jsonLd.ts";
-import Legend from "../layouts/Legend.astro";
-import { charactersPath } from "../routes.ts";
+import { perkList } from "../perks/filters.ts";
+import { charactersPath, perksPath } from "../routes.ts";
 
 const killers = await loadDataFile("killers.json");
+const survivors = await loadDataFile("survivors.json");
+const killerPerks = await loadDataFile("killer-perks.json");
+const survivorPerks = await loadDataFile("survivor-perks.json");
 
-const title = "Fogdex — Dead by Daylight Killer Reference";
+const killersPath = charactersPath("killer");
+
+const sections = [
+	{
+		count: killers.length,
+		description: "Speed, terror radius, height and attack",
+		href: killersPath,
+		label: "Killers",
+	},
+	{
+		count: survivors.length,
+		description: "Origin, chapter and release date",
+		href: charactersPath("survivor"),
+		label: "Survivors",
+	},
+	{
+		count: killerPerks.length,
+		description: "Hexes, Scourge Hooks and the rest",
+		href: perksPath("killer"),
+		label: "Killer perks",
+	},
+	{
+		count: survivorPerks.length,
+		description: "Boons, Exhaustion and the rest",
+		href: perksPath("survivor"),
+		label: "Survivor perks",
+	},
+];
+
+const questions = [
+	{ href: killerList.href(killersPath, { hasLullaby: true }), text: "Who hums a lullaby?" },
+	{ href: killerList.href(killersPath, { speedMax: SURVIVOR_RUN_SPEED }), text: "Who can you outrun?" },
+	{ href: killerList.href(killersPath, { trMax: 24 }), text: "Who gets close before you hear them?" },
+	{ href: perkList.href(perksPath("survivor"), { tags: ["Exhaustion"] }), text: "Which perks leave you Exhausted?" },
+];
+
+function findKiller(slug: string) {
+	const killer = killers.find((candidate) => candidate.slug === slug);
+	if (!killer) throw new Error(`The home page draws ${slug}, who is missing from killers.json.`);
+	return killer;
+}
+
+const huntress = findKiller("huntress");
+const rings = [
+	{ isLullaby: true, label: `${huntress.displayName}'s lullaby`, radius: huntress.lullabyRadius ?? 0 },
+	...["hillbilly", "trapper", "ghost-face"].map((slug) => {
+		const { displayName, terrorRadius } = findKiller(slug);
+		return { isLullaby: false, label: displayName, radius: terrorRadius };
+	}),
+];
+
+/** Drawing units per metre. */
+const RING_SCALE = 5;
+
+const title = "Fogdex — Dead by Daylight Reference";
 const description =
-	"Filterable, sortable stats for every Dead by Daylight killer — speed, terror radius, height, attack type, chapter, and terror radius audio.";
+	"Filterable Dead by Daylight reference — every killer's speed and terror radius, every survivor, and every perk with its tier values.";
 
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "WebSite",
 	description: "Dead by Daylight killer, survivor, and perk reference",
-	mainEntity: itemListJsonLd(
-		Astro.site,
-		charactersPath("killer"),
-		killers.map((k) => ({ name: k.displayName, slug: k.slug })),
-	),
 	name: "Fogdex",
 	url: Astro.site,
 };
 ---
 
-<BaseLayout title={title} description={description} h1="Dead by Daylight Killers" jsonLd={jsonLd}>
-	<KillersIsland killers={killers} client:load />
-	<Legend
-		items={[
-			{
-				term: "Speed",
-				definition: `Movement speed in metres per second. The percentage is relative to the ${SURVIVOR_RUN_SPEED} m/s survivor running speed.`,
-			},
-			{
-				term: "Terror Radius (TR)",
-				definition: "The range at which the killer's heartbeat warning becomes audible to survivors.",
-			},
-			{ term: "Lullaby", definition: "A secondary audio cue some killers emit, with its own separate radius." },
-			{
-				term: "Attack: Melee / Ranged",
-				definition: "Whether the killer's basic attack is a close-range lunge or a projectile.",
-			},
-			{
-				term: "Licensed / Original",
-				definition: "Licensed killers come from an outside franchise; Original killers are made by Behaviour Interactive.",
-			},
-		]}
-	/>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+	{/* The killer table used to live here, so links to a filtered table or to one killer still arrive at this page. */}
+	<script is:inline slot="head" define:vars={{ killersPath, queryKeys: killerList.queryKeys }}>
+		const params = new URLSearchParams(location.search);
+		if (location.hash || queryKeys.some((key) => params.has(key))) {
+			location.replace(killersPath + location.search + location.hash);
+		}
+	</script>
+
+	<main class="flex-1">
+		<section class="fog relative overflow-hidden border-b border-border">
+			<div class="relative mx-auto grid max-w-350 items-center gap-x-16 gap-y-12 px-4 py-12 lg:grid-cols-[6fr_5fr] lg:py-20">
+				<div>
+					<h1 class="text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
+						Every killer, survivor and perk in Dead by Daylight.
+					</h1>
+					<p class="mt-5 max-w-xl text-lg text-pretty text-text/80">
+						Look up how fast, how far or what that perk does before the match starts.
+					</p>
+
+					<ul class="mt-8 grid gap-3 sm:grid-cols-2">
+						{
+							sections.map(({ count, description, href, label }) => (
+								<li>
+									<a
+										class="block h-full rounded-lg border border-border bg-surface/80 p-4 transition-colors hover:border-accent-text"
+										href={href}
+									>
+										<span class="flex items-baseline justify-between gap-3 text-xl font-bold">
+											{label}
+											<span class="text-accent-text tabular-nums">{count}</span>
+										</span>
+										<span class="mt-1 block text-sm text-text/70">{description}</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<figure class="mx-auto w-full max-w-lg">
+					<svg aria-labelledby="rings-title" class="w-full" role="img" viewBox="-240 -240 480 480">
+						<title id="rings-title">Terror radii around a killer, drawn to scale</title>
+						{
+							rings.map(({ isLullaby, label, radius }, index) => {
+								const edge = radius * RING_SCALE;
+								const baseline = edge - 16;
+								return (
+									<>
+										<circle class:list={["ring", isLullaby && "lullaby"]} r={edge} />
+										<path
+											d={`M${-baseline} 0A${baseline} ${baseline} 0 0 1 ${baseline} 0`}
+											fill="none"
+											id={`ring-${index}`}
+										/>
+										<text class="ring-label" text-anchor="middle">
+											<textPath href={`#ring-${index}`} startOffset="50%">
+												{label}, {radius} m
+											</textPath>
+										</text>
+									</>
+								);
+							})
+						}
+						<circle class="eye" cx="-9" r="4"></circle>
+						<circle class="eye" cx="9" r="4"></circle>
+					</svg>
+					<figcaption class="mt-3 text-center text-sm text-text/70">
+						Terror radii, to scale. Step inside one and your heart starts pounding.
+					</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-350 px-4 py-16">
+			<h2 class="text-lg text-text-muted">It answers questions like</h2>
+			<ul class="mt-2">
+				{
+					questions.map(({ href, text }) => (
+						<li class="border-b border-border last:border-0">
+							<a
+								class="block py-4 text-2xl font-light transition-colors hover:text-accent-text sm:text-4xl"
+								href={href}
+							>
+								{text}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</main>
 </BaseLayout>
+
+<style>
+	/* Two banks of fog, each wider than the section so they can drift past each other. */
+	.fog::before,
+	.fog::after {
+		position: absolute;
+		inset: -20% -40%;
+		background:
+			radial-gradient(38% 30% at 22% 30%, rgb(140 150 190 / 20%), transparent),
+			radial-gradient(30% 26% at 62% 72%, rgb(140 150 190 / 17%), transparent),
+			radial-gradient(34% 22% at 84% 24%, rgb(140 150 190 / 13%), transparent);
+		content: "";
+		pointer-events: none;
+		animation: drift 48s ease-in-out infinite alternate;
+	}
+
+	.fog::after {
+		rotate: 180deg;
+		animation-duration: 67s;
+		animation-direction: alternate-reverse;
+	}
+
+	@keyframes drift {
+		from {
+			translate: -12% 2%;
+		}
+
+		to {
+			translate: 12% -2%;
+		}
+	}
+
+	.ring {
+		fill: rgb(196 30 58 / 11%);
+		stroke: var(--color-accent-text);
+		stroke-width: 1.5;
+	}
+
+	.ring.lullaby {
+		fill: none;
+		stroke: var(--color-azure);
+		stroke-dasharray: 3 7;
+	}
+
+	.ring-label {
+		fill: var(--color-text);
+		font-size: 13px;
+	}
+
+	.eye {
+		fill: var(--color-accent-light);
+	}
+</style>

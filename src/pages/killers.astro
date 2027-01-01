@@ -1,0 +1,50 @@
+---
+import { loadDataFile } from "../data/load.ts";
+import { SURVIVOR_RUN_SPEED } from "../killers/killer.ts";
+import { KillersIsland } from "../killers/KillersIsland.tsx";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { itemListJsonLd } from "../layouts/jsonLd.ts";
+import Legend from "../layouts/Legend.astro";
+import { charactersPath } from "../routes.ts";
+
+const killers = await loadDataFile("killers.json");
+
+const title = "Killers — Fogdex";
+const description =
+	"Filterable, sortable stats for every Dead by Daylight killer — speed, terror radius, height, attack type, chapter, and terror radius audio.";
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	...itemListJsonLd(
+		Astro.site,
+		charactersPath("killer"),
+		killers.map((k) => ({ name: k.displayName, slug: k.slug })),
+	),
+	name: "Dead by Daylight Killers",
+};
+---
+
+<BaseLayout title={title} description={description} h1="Dead by Daylight Killers" jsonLd={jsonLd}>
+	<KillersIsland killers={killers} client:load />
+	<Legend
+		items={[
+			{
+				term: "Speed",
+				definition: `Movement speed in metres per second. The percentage is relative to the ${SURVIVOR_RUN_SPEED} m/s survivor running speed.`,
+			},
+			{
+				term: "Terror Radius (TR)",
+				definition: "The range at which the killer's heartbeat warning becomes audible to survivors.",
+			},
+			{ term: "Lullaby", definition: "A secondary audio cue some killers emit, with its own separate radius." },
+			{
+				term: "Attack: Melee / Ranged",
+				definition: "Whether the killer's basic attack is a close-range lunge or a projectile.",
+			},
+			{
+				term: "Licensed / Original",
+				definition: "Licensed killers come from an outside franchise; Original killers are made by Behaviour Interactive.",
+			},
+		]}
+	/>
+</BaseLayout>

@@ -3,7 +3,7 @@ import { ROLE_LABELS, ROLES, type Role } from "./roles.ts";
 export const WIKI_URL = "https://deadbydaylight.wiki.gg";
 export const REPO_URL = "https://github.com/almeidx/fogdex";
 
-const CHARACTERS_PATHS: Record<Role, string> = { killer: "/", survivor: "/survivors" };
+const CHARACTERS_PATHS: Record<Role, string> = { killer: "/killers", survivor: "/survivors" };
 
 export function charactersPath(role: Role): string {
 	return CHARACTERS_PATHS[role];
