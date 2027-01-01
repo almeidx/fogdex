@@ -38,6 +38,8 @@ interface List<T, P extends Parsers, C extends string> extends ListSpec<T, P, C>
 	defaultSort: SortState<C>;
 	/** Builds a link to the page at `path` with `filters` applied. */
 	href: (path: string, filters: Partial<Values<P>>) => string;
+	/** Every query parameter the page reads. */
+	queryKeys: string[];
 	sortParsers: UseQueryStatesKeysMap<SortState<C>>;
 }
 
@@ -52,6 +54,10 @@ export function defineList<T, P extends Parsers, C extends string>(spec: ListSpe
 		) as Values<P>,
 		defaultSort: { column: columns[0], direction: DEFAULT_DIRECTION },
 		href: (path, filters) => serialize(path, filters),
+		queryKeys: [
+			...Object.keys(spec.filters).map((key) => spec.urlKeys[key as keyof P] ?? key),
+			...Object.values(SORT_URL_KEYS),
+		],
 		sortParsers: {
 			column: parseAsStringLiteral(columns).withDefault(columns[0]),
 			direction: parseAsStringLiteral(SORT_DIRECTIONS).withDefault(DEFAULT_DIRECTION),

@@ -54,6 +54,7 @@ const ogImageUrl = new URL("/og-image.png", Astro.site).toString();
 				/>
 			)
 		}
+		<slot name="head" />
 	</head>
 	<body>
 		<div class="min-h-screen flex flex-col" style={`padding-bottom: var(${BOTTOM_BAR_HEIGHT_VAR}, 0px)`}>
