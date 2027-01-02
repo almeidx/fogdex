@@ -88,13 +88,13 @@ const jsonLd = {
 	</script>
 
 	<main class="flex-1">
-		<section class="fog relative overflow-hidden border-b border-border">
-			<div class="relative mx-auto grid max-w-350 items-center gap-x-16 gap-y-12 px-4 py-12 lg:grid-cols-[6fr_5fr] lg:py-20">
+		<section class="mx-auto max-w-350 px-4 py-8 lg:py-12">
+			<div class="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[6fr_5fr]">
 				<div>
-					<h1 class="text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
+					<h1 class="max-w-2xl text-3xl leading-tight font-bold text-balance sm:text-4xl">
 						Every killer, survivor and perk in Dead by Daylight.
 					</h1>
-					<p class="mt-5 max-w-xl text-lg text-pretty text-text/80">
+					<p class="mt-4 max-w-prose text-lg text-pretty text-text-muted">
 						Look up how fast, how far or what that perk does before the match starts.
 					</p>
 
@@ -103,14 +103,14 @@ const jsonLd = {
 							sections.map(({ count, description, href, label }) => (
 								<li>
 									<a
-										class="block h-full rounded-lg border border-border bg-surface/80 p-4 transition-colors hover:border-accent-text"
+										class="block h-full rounded-lg border border-border p-4 transition-colors hover:border-accent"
 										href={href}
 									>
-										<span class="flex items-baseline justify-between gap-3 text-xl font-bold">
+										<span class="flex items-baseline justify-between gap-3 text-lg font-semibold">
 											{label}
-											<span class="text-accent-text tabular-nums">{count}</span>
+											<span class="text-accent tabular-nums">{count}</span>
 										</span>
-										<span class="mt-1 block text-sm text-text/70">{description}</span>
+										<span class="mt-1 block text-sm text-text-muted">{description}</span>
 									</a>
 								</li>
 							))
@@ -145,21 +145,23 @@ const jsonLd = {
 						<circle class="eye" cx="-9" r="4"></circle>
 						<circle class="eye" cx="9" r="4"></circle>
 					</svg>
-					<figcaption class="mt-3 text-center text-sm text-text/70">
+					<figcaption class="mt-3 text-center text-sm text-text-muted">
 						Terror radii, to scale. Step inside one and your heart starts pounding.
 					</figcaption>
 				</figure>
 			</div>
 		</section>
 
-		<section class="mx-auto max-w-350 px-4 py-16">
-			<h2 class="text-lg text-text-muted">It answers questions like</h2>
-			<ul class="mt-2">
+		<section class="mx-auto max-w-350 px-4 py-8">
+			<h2 class="border-b border-border pb-2 text-sm font-medium tracking-wider text-text-muted uppercase">
+				It answers questions like
+			</h2>
+			<ul class="mt-1">
 				{
 					questions.map(({ href, text }) => (
 						<li class="border-b border-border last:border-0">
 							<a
-								class="block py-4 text-2xl font-light transition-colors hover:text-accent-text sm:text-4xl"
+								class="block py-3 text-xl font-light transition-colors hover:text-accent sm:text-2xl"
 								href={href}
 							>
 								{text}
@@ -173,39 +175,9 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-	/* Two banks of fog, each wider than the section so they can drift past each other. */
-	.fog::before,
-	.fog::after {
-		position: absolute;
-		inset: -20% -40%;
-		background:
-			radial-gradient(38% 30% at 22% 30%, rgb(140 150 190 / 20%), transparent),
-			radial-gradient(30% 26% at 62% 72%, rgb(140 150 190 / 17%), transparent),
-			radial-gradient(34% 22% at 84% 24%, rgb(140 150 190 / 13%), transparent);
-		content: "";
-		pointer-events: none;
-		animation: drift 48s ease-in-out infinite alternate;
-	}
-
-	.fog::after {
-		rotate: 180deg;
-		animation-duration: 67s;
-		animation-direction: alternate-reverse;
-	}
-
-	@keyframes drift {
-		from {
-			translate: -12% 2%;
-		}
-
-		to {
-			translate: 12% -2%;
-		}
-	}
-
 	.ring {
-		fill: rgb(196 30 58 / 11%);
-		stroke: var(--color-accent-text);
+		fill: color-mix(in srgb, var(--color-accent) 9%, transparent);
+		stroke: var(--color-accent);
 		stroke-width: 1.5;
 	}
 
@@ -221,6 +193,6 @@ const jsonLd = {
 	}
 
 	.eye {
-		fill: var(--color-accent-light);
+		fill: var(--color-accent);
 	}
 </style>

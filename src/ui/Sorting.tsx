@@ -13,7 +13,7 @@ const DIRECTION_NAMES = { asc: "ascending", desc: "descending" } as const;
 export function HeaderCell({ className, ...props }: ComponentProps<"th">) {
 	return (
 		<th
-			className={["sticky bg-surface/95 backdrop-blur-sm py-3 px-2", className].filter(Boolean).join(" ")}
+			className={["sticky bg-bg/95 backdrop-blur-sm py-3 px-2", className].filter(Boolean).join(" ")}
 			style={{ top: `var(${FILTER_BAR_HEIGHT_VAR}, 0px)` }}
 			{...props}
 		/>
@@ -42,7 +42,7 @@ export function SortHeader<C extends string>({
 			<button
 				aria-label={`Sort by ${label}`}
 				className={`flex items-center gap-1 text-left text-sm font-medium transition-colors ${
-					active ? "text-accent-text" : "text-text-muted hover:text-text"
+					active ? "text-accent" : "text-text-muted hover:text-text"
 				}`}
 				onClick={() => setSort({ column, direction: active ? flipDirection(sort.direction) : "asc" })}
 				type="button"

@@ -24,8 +24,8 @@ export function TrPlayButton({ killer }: { killer: Killer }) {
 		<button
 			className={`flex size-6 touch-target items-center justify-center rounded-full border transition-colors ${
 				loaded
-					? "border-accent bg-accent/20 text-accent-text"
-					: "border-border bg-surface-light text-text-muted hover:border-accent/50 hover:text-accent-text"
+					? "border-accent bg-accent/20 text-accent"
+					: "border-border bg-surface-light text-text-muted hover:border-accent/50 hover:text-accent"
 			}`}
 			onClick={() => toggleTrack(killer)}
 			title={loaded ? "Stop terror radius" : "Play terror radius"}
@@ -67,7 +67,7 @@ export function TrPlayer() {
 
 	return (
 		<div
-			className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 shadow-lg shadow-black/40 backdrop-blur-md"
+			className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 shadow-lg shadow-black/20 backdrop-blur-md"
 			ref={measureRef}
 		>
 			<div className="mx-auto flex max-w-350 items-center gap-3 px-3 py-2 sm:gap-4 sm:px-4 sm:py-3">
@@ -84,7 +84,7 @@ export function TrPlayer() {
 				<div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
 					<button
 						aria-label={playing ? "Pause" : "Play"}
-						className="flex size-8 touch-target shrink-0 items-center justify-center rounded-full border border-border bg-surface-light text-text-muted transition-colors hover:border-accent/50 hover:text-accent-text"
+						className="flex size-8 touch-target shrink-0 items-center justify-center rounded-full border border-border bg-surface-light text-text-muted transition-colors hover:border-accent/50 hover:text-accent"
 						onClick={togglePlayback}
 						title={playing ? "Pause" : "Play"}
 						type="button"

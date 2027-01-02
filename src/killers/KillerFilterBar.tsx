@@ -48,7 +48,7 @@ function RangeFilter({
 			/>
 			<span className="text-xs text-text-muted">{unit}</span>
 			{min !== null && max !== null && min > max && (
-				<span className="text-xs text-accent-text" role="alert">
+				<span className="text-xs text-accent" role="alert">
 					Min is above max
 				</span>
 			)}
@@ -110,7 +110,7 @@ export function KillerFilterBar({ list }: { list: KillerFilteredList }) {
 				aria-pressed={filters.hasLullaby}
 				className={`rounded border px-2.5 py-1.5 text-sm font-medium transition-colors ${
 					filters.hasLullaby
-						? "border-accent bg-accent text-white"
+						? "border-accent bg-accent text-bg"
 						: "border-border bg-surface text-text-muted hover:border-accent/50 hover:text-text"
 				}`}
 				onClick={() => setFilters({ hasLullaby: !filters.hasLullaby })}

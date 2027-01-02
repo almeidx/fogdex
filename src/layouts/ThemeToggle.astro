@@ -1,0 +1,41 @@
+<button
+	aria-label="Toggle theme"
+	class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-border transition-colors hover:bg-surface-light"
+	id="theme-toggle"
+	type="button"
+>
+	<svg
+		aria-hidden="true"
+		class="size-4"
+		fill="none"
+		stroke="currentColor"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		stroke-width="2"
+		viewBox="0 0 24 24"
+	>
+		<path class="moon" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path>
+		<path
+			class="sun"
+			d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+		></path>
+	</svg>
+</button>
+
+<style>
+	:global(.dark) .moon,
+	:global(:root:not(.dark)) .sun {
+		display: none;
+	}
+</style>
+
+<script>
+	document.querySelector("#theme-toggle")!.addEventListener("click", () => {
+		const isDark = document.documentElement.classList.toggle("dark");
+		try {
+			localStorage.setItem("theme", isDark ? "dark" : "light");
+		} catch {
+			// Storage can be disabled; the theme still applies to this page.
+		}
+	});
+</script>

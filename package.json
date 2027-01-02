@@ -16,6 +16,8 @@
 	"dependencies": {
 		"@astrojs/react": "^7.1.11",
 		"@astrojs/sitemap": "^3.7.8",
+		"@fontsource-variable/atkinson-hyperlegible-mono": "^6.0.1",
+		"@fontsource-variable/atkinson-hyperlegible-next": "^6.0.1",
 		"astro": "^7.5.5",
 		"match-sorter": "^8.4.8",
 		"nuqs": "^2.10.3",

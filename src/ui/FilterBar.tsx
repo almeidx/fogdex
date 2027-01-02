@@ -89,7 +89,7 @@ export function FilterBar({
 		: chips;
 
 	return (
-		<div className="sticky top-0 z-10 border-b border-border bg-surface/95 backdrop-blur-sm" ref={measureRef}>
+		<div className="sticky top-0 z-10 border-y border-border bg-bg/95 backdrop-blur-sm" ref={measureRef}>
 			<span className="sr-only" role="status">
 				{hydrated ? `${filteredCount} of ${totalCount} ${noun}` : ""}
 			</span>
@@ -104,13 +104,13 @@ export function FilterBar({
 					<FilterIcon />
 					Filters
 					{allChips.length > 0 && (
-						<span className="rounded-full bg-accent px-1.5 text-xs text-white">{allChips.length}</span>
+						<span className="rounded-full bg-accent px-1.5 text-xs text-bg">{allChips.length}</span>
 					)}
 				</button>
 				<div className="flex items-center gap-3">
 					{sortControl}
 					{allChips.length > 0 && (
-						<button className="text-xs text-accent-text hover:text-accent-light" onClick={list.clear} type="button">
+						<button className="text-xs text-accent hover:text-accent-strong" onClick={list.clear} type="button">
 							Clear all
 						</button>
 					)}
@@ -184,7 +184,7 @@ export function FilterBar({
 									{filteredCount} of {totalCount}
 								</span>
 							)}
-							<button className="text-accent-text hover:text-accent-light" onClick={list.clear} type="button">
+							<button className="text-accent hover:text-accent-strong" onClick={list.clear} type="button">
 								Clear all
 							</button>
 						</div>

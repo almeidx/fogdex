@@ -6,7 +6,7 @@ import { perkList } from "./filters.ts";
 export function ViewPerksLink({ className = "", role, slug }: { className?: string; role: Role; slug: string }) {
 	return (
 		<a
-			className={`flex size-7 touch-target items-center justify-center rounded border border-border bg-surface-light text-text-muted hover:border-accent/50 hover:text-accent-text transition-colors ${className}`}
+			className={`flex size-7 touch-target items-center justify-center rounded border border-border bg-surface-light text-text-muted hover:border-accent/50 hover:text-accent transition-colors ${className}`}
 			href={perkList.href(perksPath(role), { owners: [slug] })}
 			title="View perks"
 		>
