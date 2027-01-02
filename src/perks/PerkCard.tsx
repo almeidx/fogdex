@@ -16,7 +16,7 @@ function PerkOwner({ ownerPortraits, perk }: { ownerPortraits: OwnerPortraits; p
 				<>
 					<CdnImage className="size-5 rounded-full bg-surface-light object-cover" path={ownerPortraits[perk.owner]} />
 					<a
-						className="text-xs text-text-muted hover:text-accent-text transition-colors"
+						className="text-xs text-text-muted hover:text-accent transition-colors"
 						href={characterSearchHref(perk.role, perk.owner)}
 					>
 						{perk.ownerName}
@@ -50,7 +50,7 @@ export function PerkCard({
 				/>
 				<div className="min-w-0 flex-1">
 					<a className="group" href={perk.wikiUrl} rel="noopener noreferrer" target="_blank">
-						<h3 className="font-medium text-text group-hover:text-accent-text transition-colors">
+						<h3 className="font-medium text-text group-hover:text-accent transition-colors">
 							{perk.name}
 							<WikiLinkHint />
 						</h3>

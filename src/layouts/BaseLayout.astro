@@ -2,6 +2,8 @@
 import { BOTTOM_BAR_HEIGHT_VAR } from "../ui/layoutVars.ts";
 import Footer from "./Footer.astro";
 import NavBar from "./NavBar.astro";
+import "@fontsource-variable/atkinson-hyperlegible-mono";
+import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../index.css";
 
 interface Props {
@@ -23,7 +25,21 @@ const ogImageUrl = new URL("/og-image.png", Astro.site).toString();
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#0a0a0f" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfd" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101119" />
+		{/* Before first paint, so the page does not flash in the other theme. */}
+		<script is:inline>
+			(function () {
+				let theme = null;
+				try {
+					theme = localStorage.getItem("theme");
+				} catch {
+					// Storage can be disabled; follow the system instead.
+				}
+				const isDark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.classList.toggle("dark", isDark);
+			})();
+		</script>
 
 		<title>{title}</title>
 		<meta name="description" content={description} />

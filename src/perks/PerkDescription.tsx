@@ -23,7 +23,7 @@ export function PerkDescription({ perk, statusEffects }: { perk: Perk; statusEff
 		<p className="text-sm leading-relaxed text-text/80">
 			{splitDescription(perk.description).map((part, i) =>
 				"placeholder" in part ? (
-					<span className="font-semibold text-accent-text" key={i}>
+					<span className="font-semibold text-accent" key={i}>
 						{formatTierValue(perk.tierValues, part.placeholder)}
 					</span>
 				) : (

@@ -86,13 +86,13 @@ export function MultiSelect<T extends string>({
 			>
 				{label}
 				{selected.length > 0 && (
-					<span className="rounded-full bg-accent px-1.5 text-xs text-white">{selected.length}</span>
+					<span className="rounded-full bg-accent px-1.5 text-xs text-bg">{selected.length}</span>
 				)}
 				<ChevronIcon className="ml-auto size-3.5" up={open} />
 			</button>
 			{open && (
 				<div
-					className="absolute top-full left-0 z-20 mt-1 w-full min-w-56 rounded border border-border bg-surface shadow-lg shadow-black/40 md:w-max md:max-w-80"
+					className="absolute top-full left-0 z-20 mt-1 w-full min-w-56 rounded border border-border bg-surface shadow-lg shadow-black/20 md:w-max md:max-w-80"
 					id={panelId}
 				>
 					{searchable && (
@@ -141,7 +141,7 @@ export function MultiSelect<T extends string>({
 						<div className="flex items-center justify-between gap-3 border-t border-border px-3 py-1.5 text-xs text-text-muted">
 							<span>{search ? "Enter selects the top match" : `${selected.length} selected`}</span>
 							{selected.length > 0 && (
-								<button className="text-accent-text hover:text-accent-light" onClick={() => onChange([])} type="button">
+								<button className="text-accent hover:text-accent-strong" onClick={() => onChange([])} type="button">
 									Clear
 								</button>
 							)}

@@ -10,7 +10,7 @@ export function EmptyResults({ noun, onClear }: { noun: string; onClear: () => v
 			<p className="text-lg">No {noun} match your filters</p>
 			<p className="mt-2 text-sm">Try adjusting or clearing your filters.</p>
 			<button
-				className="mt-4 rounded border border-accent bg-accent px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-light"
+				className="mt-4 rounded border border-accent bg-accent px-3 py-1.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
 				onClick={onClear}
 				type="button"
 			>

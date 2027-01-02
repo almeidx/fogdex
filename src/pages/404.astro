@@ -8,7 +8,7 @@ const description = "The page you were looking for could not be found.";
 
 <BaseLayout title={title} description={description} h1="Page not found">
 	<main class="mx-auto w-full max-w-xl flex-1 px-6 py-20 text-center">
-		<p class="text-6xl font-bold text-accent-text">404</p>
+		<p class="text-6xl font-bold text-accent">404</p>
 		<p class="mt-4 text-lg text-text">This page does not exist.</p>
 		<p class="mt-2 text-sm text-text-muted">
 			It may have been moved or removed. Try one of the pages below.
@@ -17,7 +17,7 @@ const description = "The page you were looking for could not be found.";
 			{
 				NAV_LINKS.map((link) => (
 					<li>
-						<a class="text-accent-text hover:text-accent-light underline" href={link.href}>
+						<a class="underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href={link.href}>
 							{link.label}
 						</a>
 					</li>

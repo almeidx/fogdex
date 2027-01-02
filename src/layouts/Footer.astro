@@ -10,21 +10,21 @@ const dataUpdatedAt = (await getDataUpdatedAt()).toLocaleDateString("en-US", {
 });
 ---
 
-<footer class="border-t border-border px-6 py-8 text-center text-sm text-text-muted">
+<footer class="mx-auto mt-12 w-full max-w-350 px-4 py-8 font-mono text-xs text-text-muted">
 	<p>
 		Dead by Daylight is a trademark of Behaviour Interactive Inc. Some data may be sourced from the{" "}
-		<a class="text-accent-text hover:text-accent-light underline" href={WIKI_URL} rel="noopener noreferrer" target="_blank">
+		<a class="underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href={WIKI_URL} rel="noopener noreferrer" target="_blank">
 			Dead by Daylight Wiki
 		</a>. This site is not affiliated with Behaviour Interactive.
 	</p>
 	<p class="mt-2">Game data last updated {dataUpdatedAt}.</p>
 	<p class="mt-2">
-		<a class="text-accent-text hover:text-accent-light underline" href={REPO_URL} rel="noopener noreferrer" target="_blank">
+		<a class="underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href={REPO_URL} rel="noopener noreferrer" target="_blank">
 			Source Code
 		</a>
 		{" \u00b7 "}
 		AGPL-3.0
 		{" \u00b7 "}
-		<a class="text-accent-text hover:text-accent-light underline" href={DISCLAIMER_PATH}>Disclaimer</a>
+		<a class="underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href={DISCLAIMER_PATH}>Disclaimer</a>
 	</p>
 </footer>
